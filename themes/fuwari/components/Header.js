@@ -5,13 +5,14 @@ import { useEffect, useRef, useState } from 'react'
 import MenuList from './MenuList'
 import MobileNav from './MobileNav'
 import ThemeColorSwitch from './ThemeColorSwitch'
+import CONFIG from '../config'
 
 const Header = ({ locale, customNav, customMenu, searchModal }) => {
   const { isDarkMode, toggleDarkMode } = useGlobal()
   const [showPalette, setShowPalette] = useState(false)
   const panelRef = useRef(null)
   const algoliaEnabled = Boolean(siteConfig('ALGOLIA_APP_ID'))
-  const paletteFixed = siteConfig('FUWARI_THEME_COLOR_FIXED', false)
+  const paletteFixed = siteConfig('FUWARI_THEME_COLOR_FIXED', true, CONFIG)
 
   const handleSearch = () => {
     if (algoliaEnabled) {
