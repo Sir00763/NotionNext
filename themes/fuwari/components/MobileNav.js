@@ -10,7 +10,7 @@ const MobileNav = ({ locale, customNav, customMenu }) => {
   const panelRef = useRef(null)
   if (!siteConfig('FUWARI_MOBILE_MENU', true, CONFIG)) return null
 
-  const links = getFuwariMenuLinks({ locale, customNav, customMenu }).slice(0, 5)
+  const links = getFuwariMenuLinks({ locale, customNav, customMenu })
 
   useEffect(() => {
     const onClickOutside = e => {
@@ -24,16 +24,18 @@ const MobileNav = ({ locale, customNav, customMenu }) => {
   }, [open])
 
   return (
-    <div className='relative md:hidden' ref={panelRef}>
+    <div className='relative lg:hidden' ref={panelRef}>
       <button
         type='button'
-        aria-label='Open Menu'
+        aria-label='打开导航菜单'
+        aria-expanded={open}
+        aria-controls='fuwari-mobile-nav'
         className='fuwari-tool-btn'
         onClick={() => setOpen(v => !v)}>
         <i className={`fas ${open ? 'fa-times' : 'fa-bars'}`} />
       </button>
       {open && (
-        <div className='fuwari-card absolute right-0 top-11 min-w-[9rem] p-2 z-50'>
+        <div id='fuwari-mobile-nav' className='fuwari-card absolute right-0 top-11 min-w-[12rem] max-w-[calc(100vw-2rem)] max-h-[70vh] overflow-y-auto p-2 z-50'>
           <nav className='flex flex-col text-sm text-[var(--fuwari-muted)]'>
             {links.map((link, index) => (
               <div key={link.id || `${link.href}-${index}`}>
@@ -75,7 +77,9 @@ const MobileNav = ({ locale, customNav, customMenu }) => {
                   {!!link.subMenus?.length && (
                     <button
                       type='button'
-                      className='px-2 py-2 text-xs'
+                      className='px-3 py-3 text-xs'
+                      aria-label={`展开${link.name}`}
+                      aria-expanded={openSub === link.id}
                       onClick={() => setOpenSub(prev => (prev === link.id ? '' : link.id))}>
                       <i className={`fas ${openSub === link.id ? 'fa-angle-up' : 'fa-angle-down'}`} />
                     </button>

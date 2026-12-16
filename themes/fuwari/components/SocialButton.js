@@ -1,15 +1,16 @@
 import { siteConfig } from '@/lib/config'
 import { handleEmailClick } from '@/lib/plugins/mailEncrypt'
 import { useRef } from 'react'
+import CONFIG from '../config'
+import { getCommunityLinks } from './community'
 
 const SocialButton = () => {
   const emailIcon = useRef(null)
-  const enableRSS = siteConfig('ENABLE_RSS')
+  const enableRSS = siteConfig('ENABLE_RSS') && siteConfig('FUWARI_SOCIAL_RSS', false, CONFIG)
   const links = [
     { key: 'CONTACT_TWITTER', icon: 'fab fa-twitter', label: 'Twitter' },
     { key: 'CONTACT_GITHUB', icon: 'fab fa-github', label: 'GitHub' },
     { key: 'CONTACT_ORCID', icon: 'fab fa-orcid', label: 'ORCID' },
-    { key: 'CONTACT_TELEGRAM', icon: 'fab fa-telegram', label: 'Telegram' },
     { key: 'CONTACT_LINKEDIN', icon: 'fab fa-linkedin', label: 'LinkedIn' },
     { key: 'CONTACT_WEIBO', icon: 'fab fa-weibo', label: 'Weibo' },
     { key: 'CONTACT_INSTAGRAM', icon: 'fab fa-instagram', label: 'Instagram' },
@@ -24,7 +25,10 @@ const SocialButton = () => {
     .map(item => ({ ...item, href: siteConfig(item.key) }))
     .filter(item => Boolean(item.href))
 
-  const finalLinks = [...valid]
+  const finalLinks = [
+    ...getCommunityLinks().map(link => ({ ...link, key: link.id, isCommunity: true })),
+    ...valid
+  ]
   if (enableRSS && !finalLinks.some(item => item.key === 'RSS_FEED')) {
     finalLinks.push({
       key: 'RSS_FEED',
@@ -51,10 +55,12 @@ const SocialButton = () => {
             }
             target={item.isMail ? undefined : '_blank'}
             rel={item.isMail ? undefined : 'noopener noreferrer'}
-            aria-label={item.label}
+            aria-label={item.name || item.label}
+            title={item.name || item.label}
             ref={item.isMail ? emailIcon : undefined}
-            className='fuwari-social-btn'>
-            <i className={item.icon} />
+            className={`fuwari-social-btn${item.isCommunity ? ' fuwari-community-btn' : ''}`}>
+            <i className={item.icon} aria-hidden='true' />
+            {item.isCommunity && <span>{item.label}</span>}
           </a>
         )
       })}

@@ -33,7 +33,7 @@ const MenuList = ({ locale, customNav, customMenu, mobile = false }) => {
   }
 
   return (
-    <nav className='hidden md:flex items-center justify-center gap-0.5 text-[13px] text-[var(--fuwari-muted)]'>
+    <nav className='hidden lg:flex items-center justify-center gap-0.5 shrink-0 text-[13px] text-[var(--fuwari-muted)]'>
       {displayLinks.map((link, index) => (
         <div
           key={link.id || `${link.href}-${index}`}

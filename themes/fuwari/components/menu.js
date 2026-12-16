@@ -1,5 +1,6 @@
 import { siteConfig } from '@/lib/config'
 import CONFIG from '../config'
+import { getCommunityLinks } from './community'
 
 const normalizeSubMenus = subMenus =>
   (Array.isArray(subMenus) ? subMenus : [])
@@ -68,10 +69,24 @@ export function getFuwariMenuLinks({ locale, customNav, customMenu }) {
   }
 
   // 与 heo/hexo 兼容: 开启 CUSTOM_MENU 后完全使用 Notion Config 菜单
-  if (siteConfig('CUSTOM_MENU') && Array.isArray(customMenu)) {
+  if (siteConfig('CUSTOM_MENU') && Array.isArray(customMenu) && customMenu.length > 0) {
     links = customMenu
   }
 
-  return normalizeMenu(links)
+  const normalized = normalizeMenu(links)
+  const communityLinks = getCommunityLinks()
+  const community = normalized.find(link => link.name === '社群交流')
+  if (community) {
+    // 使用同一套社群链接，避免 Notion 子菜单顺序异常时入口丢失。
+    community.subMenus = communityLinks
+  } else if (communityLinks.length) {
+    normalized.push({
+      id: 'community',
+      name: '社群交流',
+      href: '#',
+      subMenus: communityLinks
+    })
+  }
+  return normalized
 }
 

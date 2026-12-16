@@ -6,6 +6,11 @@
  */
 
 const CONFIG = {
+  // 社群链接可通过 Notion 配置中心的 CONTACT_TELEGRAM / CONTACT_QQ 覆盖。
+  FUWARI_COMMUNITY_TELEGRAM: 'https://t.me/+H_6vFn23BtRmYjQ1',
+  FUWARI_COMMUNITY_QQ: 'https://qm.qq.com/q/kQI8hf39kI',
+  // 仅控制读者界面的图标，保留订阅源功能。
+  FUWARI_SOCIAL_RSS: false,
   // ---------------------------------------------------------------------------
   // 导航（桌面顶栏 + 受 FUWARI_MOBILE_MENU 影响的移动菜单项）
   // ---------------------------------------------------------------------------

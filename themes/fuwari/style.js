@@ -488,6 +488,14 @@ const Style = () => {
       justify-content: center;
       transition: all .18s ease;
     }
+    #theme-fuwari .fuwari-social-btn.fuwari-community-btn {
+      width: auto;
+      min-height: 2.75rem;
+      padding: 0 .75rem;
+      gap: .4rem;
+      font-size: .8rem;
+      font-weight: 600;
+    }
     #theme-fuwari .fuwari-social-btn:hover {
       transform: translateY(-1px);
       color: var(--fuwari-primary);
