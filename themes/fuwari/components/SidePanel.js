@@ -23,6 +23,7 @@ const SidePanel = props => {
   } = props
   const { locale } = useGlobal()
   const title = siteConfig('TITLE')
+  const profileName = siteConfig('FUWARI_PROFILE_NAME', '21stmksYs', CONFIG)
   const description = siteConfig('DESCRIPTION')
   const showToc =
     siteConfig('FUWARI_ARTICLE_TOC', true, CONFIG) &&
@@ -36,7 +37,7 @@ const SidePanel = props => {
           <div className='fuwari-profile-thumb relative overflow-hidden rounded-2xl'>
             <LazyImage
               src={siteInfo?.icon}
-              alt={siteConfig('AUTHOR') || title}
+              alt={profileName || title}
               className='w-full aspect-square object-cover'
             />
             <span className='fuwari-profile-overlay' aria-hidden='true'>
@@ -44,7 +45,7 @@ const SidePanel = props => {
             </span>
           </div>
         </SmartLink>
-        <h2 className='text-xl font-semibold mb-1'>{siteConfig('AUTHOR') || title}</h2>
+        <h2 className='text-xl font-semibold mb-1'>{profileName || title}</h2>
         {description && (
           <p className='text-sm leading-6 text-[var(--fuwari-muted)]'>
             {description}

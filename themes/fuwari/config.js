@@ -6,6 +6,8 @@
  */
 
 const CONFIG = {
+  // 个人简介卡片名称，独立于全站作者和软件归属声明。
+  FUWARI_PROFILE_NAME: '21stmksYs',
   // 社群链接可通过 Notion 配置中心的 CONTACT_TELEGRAM / CONTACT_QQ 覆盖。
   FUWARI_COMMUNITY_TELEGRAM: 'https://t.me/+H_6vFn23BtRmYjQ1',
   FUWARI_COMMUNITY_QQ: 'https://qm.qq.com/q/kQI8hf39kI',
